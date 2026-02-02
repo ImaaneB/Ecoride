@@ -1,0 +1,14 @@
+# Fichiers sensibles
+src/config/database.php
+
+# XAMPP / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Dépendances (si plus tard)
+vendor/
+node_modules/
