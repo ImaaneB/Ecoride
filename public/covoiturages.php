@@ -1,8 +1,15 @@
+<?php
+require_once __DIR__ . '/../src/controllers/CovoiturageController.php';
+
+$controller = new CovoiturageController();
+$covoiturages = $controller->index();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>EcoRide - Covoiturages</title>
+  <title>Covoiturages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,87 +22,62 @@
 <?php include "navbar.php"; ?>
 
 <main class="container my-5">
+  <h2 class="text-center text-success mb-4">Covoiturages disponibles</h2>
 
-  <div class="row">
+  <?php if (empty($covoiturages)) : ?>
+    <div class="alert alert-info text-center">
+      Aucun covoiturage disponible pour le moment.
+    </div>
+  <?php else : ?>
 
-    <!-- FILTRES -->
-    <aside class="col-12 col-md-4 mb-4">
-      <div class="card p-3 shadow-sm">
-        <h5 class="mb-3 text-success">Filtres</h5>
+    <div class="row g-4">
+      <?php foreach ($covoiturages as $trajet) : ?>
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
 
-        <div class="mb-3">
-          <label class="form-label">Prix max</label>
-          <input type="number" class="form-control">
+              <h5 class="card-title">
+                <?= htmlspecialchars($trajet['ville_depart']) ?>
+                →
+                <?= htmlspecialchars($trajet['ville_arrivee']) ?>
+              </h5>
+
+              <p class="mb-1">
+                👤 Chauffeur : <strong><?= htmlspecialchars($trajet['pseudo']) ?></strong>
+              </p>
+
+              <p class="mb-1">
+                📅 <?= $trajet['date_depart'] ?> à <?= $trajet['heure_depart'] ?>
+              </p>
+
+              <p class="mb-1">
+                💳 Prix : <?= (int) $trajet['prix'] ?> crédits
+              </p>
+
+              <p class="mb-1">
+                🪑 Places restantes : <?= (int) $trajet['places'] ?>
+              </p>
+
+              <?php if ($trajet['electrique']) : ?>
+                <span class="badge bg-success">🌱 Écologique</span>
+              <?php else : ?>
+                <span class="badge bg-secondary">🚗 Classique</span>
+              <?php endif; ?>
+
+            </div>
+
+            <div class="card-footer bg-white border-0">
+              <a href="detail.php?id=<?= $trajet['id'] ?>" class="btn btn-outline-success w-100">
+                Détail
+              </a>
+            </div>
+          </div>
         </div>
+      <?php endforeach; ?>
+    </div>
 
-        <div class="mb-3">
-          <label class="form-label">Durée max</label>
-          <input type="number" class="form-control">
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label">Note minimale</label>
-          <select class="form-select">
-            <option>3 ⭐</option>
-            <option>4 ⭐</option>
-            <option>5 ⭐</option>
-          </select>
-        </div>
-
-        <div class="form-check mb-3">
-          <input class="form-check-input" type="checkbox">
-          <label class="form-check-label">Voyage écologique</label>
-        </div>
-      </div>
-    </aside>
-
-    <!-- LISTE TRAJETS -->
-    <section class="col-12 col-md-8">
-
-      <!-- Trajet 1 -->
-      <div class="card p-3 mb-4 shadow-sm">
-        <div class="d-flex align-items-center mb-2">
-          <strong>Anna</strong>
-          <span class="ms-2 text-warning">★★★★☆</span>
-        </div>
-
-        <p>
-          Départ : Paris 08:00<br>
-          Arrivée : Lyon 12:00<br>
-          Places restantes : 2<br>
-          Prix : 15 €
-        </p>
-
-        <a href="detail.php" class="btn btn-success btn-sm">Détail</a>
-      </div>
-
-      <!-- Trajet 2 -->
-      <div class="card p-3 shadow-sm">
-        <div class="d-flex align-items-center mb-2">
-          <strong>Thomas</strong>
-          <span class="ms-2 text-warning">★★★★★</span>
-        </div>
-
-        <p>
-          Départ : Marseille 00:00<br>
-          Arrivée : Paris 04:00<br>
-          Places restantes : 1<br>
-          Prix : 20 €
-        </p>
-
-        <a href="detail.php" class="btn btn-success btn-sm">Détail</a>
-      </div>
-
-    </section>
-
-  </div>
-
+  <?php endif; ?>
 </main>
 
-<footer class="bg-light text-center py-3">
-  <p class="mb-0">contact@ecoride.fr | Mentions légales</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

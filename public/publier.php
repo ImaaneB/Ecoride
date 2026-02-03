@@ -1,9 +1,15 @@
 <?php
 session_start();
+
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit;
 }
+
+require_once __DIR__ . '/../src/controllers/CovoiturageController.php';
+
+$controller = new CovoiturageController();
+$success = $controller->store();
 ?>
 
 <!DOCTYPE html>
@@ -25,39 +31,46 @@ if (!isset($_SESSION['user'])) {
 <main class="container my-5" style="max-width:600px;">
   <h2 class="text-center text-success mb-4">Publier un trajet</h2>
 
+  <?php if ($success) : ?>
+    <div class="alert alert-success">
+      Trajet publié avec succès 🚗
+    </div>
+  <?php endif; ?>
+
   <form method="POST">
+
     <div class="mb-3">
       <label class="form-label">Ville de départ</label>
-      <input type="text" class="form-control" required>
+      <input type="text" name="ville_depart" class="form-control" required>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Ville d’arrivée</label>
-      <input type="text" class="form-control" required>
+      <input type="text" name="ville_arrivee" class="form-control" required>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Date de départ</label>
-      <input type="date" class="form-control" required>
+      <input type="date" name="date_depart" class="form-control" required>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Heure de départ</label>
-      <input type="time" class="form-control" required>
+      <input type="time" name="heure_depart" class="form-control" required>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Prix (crédits)</label>
-      <input type="number" class="form-control" required>
+      <input type="number" name="prix" class="form-control" required>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Places disponibles</label>
-      <input type="number" class="form-control" required>
+      <input type="number" name="places" class="form-control" required>
     </div>
 
     <div class="form-check mb-4">
-      <input class="form-check-input" type="checkbox" id="eco">
+      <input class="form-check-input" type="checkbox" name="electrique" id="eco">
       <label class="form-check-label" for="eco">
         Véhicule électrique 🌱
       </label>

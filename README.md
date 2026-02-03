@@ -8,40 +8,58 @@ Ce projet est réalisé dans le cadre d’un **UCF / ECF du titre professionnel 
 
 ## 🎯 Objectifs du projet
 
-- Proposer une plateforme de covoiturage simple et intuitive
-- Mettre en avant les trajets écologiques
-- Permettre aux utilisateurs de rechercher, consulter et réserver des trajets
-- Gérer des rôles utilisateurs (visiteur, utilisateur, chauffeur, employé, administrateur)
-- Respecter une architecture claire et professionnelle (front / back séparés)
+- Proposer une plateforme de covoiturage simple et intuitive  
+- Mettre en avant les trajets écologiques  
+- Permettre aux utilisateurs de rechercher, consulter et publier des trajets  
+- Gérer des rôles utilisateurs (visiteur, utilisateur, chauffeur, employé, administrateur)  
+- Respecter une architecture claire et professionnelle (MVC)
 
 ---
 
 ## 🛠️ Stack technique
 
 ### Front-end
-- HTML5
-- CSS3
-- Bootstrap 5
-- Bootstrap Icons
+- HTML5  
+- CSS3  
+- Bootstrap 5  
+- Bootstrap Icons  
 
 ### Back-end
-- PHP 8
-- PDO
+- PHP 8  
+- PDO  
 
 ### Base de données
-- MySQL (phpMyAdmin)
+- MySQL (phpMyAdmin)  
 
 ### Outils
-- XAMPP
-- Git & GitHub
-- Visual Studio Code
+- XAMPP  
+- Git & GitHub  
+- Visual Studio Code  
 
 ---
 
-## 📂 Structure du projet
+## 🚀 Fonctionnalités réalisées
 
-## Gestion de projet
-La gestion de projet est réalisée avec la méthode Kanban.
+- Inscription et connexion des utilisateurs  
+- Gestion des sessions (connexion / déconnexion)  
+- Publication d’un trajet par un chauffeur  
+- Enregistrement des trajets en base de données  
+- Affichage de la liste des covoiturages  
+- Affichage du détail d’un covoiturage  
+- Distinction des trajets écologiques  
 
-Lien du Kanban Trello :
+---
+
+## 📋 Gestion de projet
+
+La gestion de projet est réalisée avec la méthode **Kanban**.
+
+🔗 Lien Trello :  
 https://trello.com/invite/b/69736bf25d23d3e79e8a5d8e/ATTIad0fd50396baf46633afe8380dccd8c8C48E4E3A/ecoride-kanban-ucf
+
+---
+
+## 👤 Auteur
+
+Projet réalisé par **Imane**  
+Dans le cadre du titre professionnel **Développeur Web et Web Mobile**
