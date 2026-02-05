@@ -48,7 +48,31 @@ Ce projet est réalisé dans le cadre d’un **UCF / ECF du titre professionnel 
 - Affichage du détail d’un covoiturage  
 - Distinction des trajets écologiques  
 
+
 ---
+
+## ⚙️ Installation et lancement en local
+
+### Prérequis
+- XAMPP (Apache + MySQL)
+- PHP 8
+- Navigateur web
+
+### Étapes d’installation
+1. Cloner le dépôt GitHub dans le dossier `htdocs` de XAMPP  
+2. Démarrer Apache et MySQL depuis le panneau XAMPP  
+3. Créer une base de données nommée `ecoride_db` dans phpMyAdmin  
+4. Importer le fichier `database/database.sql`  
+5. Accéder à l’application via l’URL suivante :  
+   http://localhost/ecoride/public
+
+
+---
+
+### Compte administrateur
+Un compte administrateur est créé manuellement en base de données afin de
+tester les fonctionnalités avancées de l’application.
+
 
 ## 📋 Gestion de projet
 
