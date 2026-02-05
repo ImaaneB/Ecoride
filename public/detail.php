@@ -1,7 +1,10 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/../src/controllers/CovoiturageController.php';
 
-if (!isset($_GET['id'])) {
+// Vérification de l'ID
+if (!isset($_GET['id']) || empty($_GET['id'])) {
     header("Location: covoiturages.php");
     exit;
 }
@@ -32,6 +35,7 @@ if (!$trajet) {
 <?php include "navbar.php"; ?>
 
 <main class="container my-5" style="max-width:700px;">
+
   <h2 class="text-center text-success mb-4">
     <?= htmlspecialchars($trajet['ville_depart']) ?>
     →
@@ -41,29 +45,62 @@ if (!$trajet) {
   <div class="card shadow-sm">
     <div class="card-body">
 
-      <p><strong>👤 Chauffeur :</strong> <?= htmlspecialchars($trajet['pseudo']) ?></p>
+      <p>
+        <strong>👤 Chauffeur :</strong>
+        <?= htmlspecialchars($trajet['pseudo']) ?>
+      </p>
 
-      <p><strong>📅 Date :</strong> <?= $trajet['date_depart'] ?> à <?= $trajet['heure_depart'] ?></p>
+      <p>
+        <strong>📅 Date :</strong>
+        <?= htmlspecialchars($trajet['date_depart']) ?>
+        à
+        <?= htmlspecialchars($trajet['heure_depart']) ?>
+      </p>
 
-      <p><strong>💳 Prix :</strong> <?= (int) $trajet['prix'] ?> crédits</p>
+      <p>
+        <strong>💳 Prix :</strong>
+        <?= (int) $trajet['prix'] ?> crédits
+      </p>
 
-      <p><strong>🪑 Places restantes :</strong> <?= (int) $trajet['places'] ?></p>
+      <p>
+        <strong>🪑 Places restantes :</strong>
+        <?= (int) $trajet['places'] ?>
+      </p>
 
       <p>
         <strong>🌱 Écologie :</strong>
-        <?php if ($trajet['electrique']) : ?>
-          Véhicule électrique
-        <?php else : ?>
-          Véhicule thermique
-        <?php endif; ?>
+        <?= $trajet['electrique'] ? 'Véhicule électrique' : 'Véhicule thermique' ?>
       </p>
 
-      <a href="covoiturages.php" class="btn btn-outline-secondary mt-3">
+      <!-- BOUTON PARTICIPER -->
+      <?php if (isset($_SESSION['user'])) : ?>
+
+        <?php if ($trajet['places'] > 0) : ?>
+          <a href="participer.php?id=<?= $trajet['id'] ?>"
+             class="btn btn-success w-100 mt-3">
+            Participer au covoiturage
+          </a>
+        <?php else : ?>
+          <div class="alert alert-warning mt-3 text-center">
+            Plus de place disponible
+          </div>
+        <?php endif; ?>
+
+      <?php else : ?>
+        <a href="login.php"
+           class="btn btn-warning w-100 mt-3">
+          Se connecter pour participer
+        </a>
+      <?php endif; ?>
+
+      <a href="covoiturages.php"
+         class="btn btn-outline-secondary w-100 mt-3">
         ← Retour aux covoiturages
       </a>
 
     </div>
   </div>
+
 </main>
 
 </body>

@@ -2,7 +2,13 @@
 require_once __DIR__ . '/../src/controllers/CovoiturageController.php';
 
 $controller = new CovoiturageController();
-$covoiturages = $controller->index();
+
+// Si des filtres sont utilisés
+if (!empty($_GET)) {
+    $covoiturages = $controller->filter();
+} else {
+    $covoiturages = $controller->index();
+}
 ?>
 
 <!DOCTYPE html>
@@ -24,9 +30,48 @@ $covoiturages = $controller->index();
 <main class="container my-5">
   <h2 class="text-center text-success mb-4">Covoiturages disponibles</h2>
 
+  <!-- FILTRES -->
+  <form method="GET" class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <input type="number"
+             name="prix_max"
+             class="form-control"
+             placeholder="Prix max"
+             value="<?= $_GET['prix_max'] ?? '' ?>">
+    </div>
+
+    <div class="col-md-3">
+      <input type="number"
+             name="places_min"
+             class="form-control"
+             placeholder="Places min"
+             value="<?= $_GET['places_min'] ?? '' ?>">
+    </div>
+
+    <div class="col-md-3 form-check d-flex align-items-center">
+      <input class="form-check-input me-2"
+             type="checkbox"
+             name="electrique"
+             id="electrique"
+             <?= isset($_GET['electrique']) ? 'checked' : '' ?>>
+      <label class="form-check-label" for="electrique">
+        🌱 Électrique
+      </label>
+    </div>
+
+    <div class="col-md-3">
+      <button class="btn btn-success w-100">
+        Filtrer
+      </button>
+    </div>
+
+  </form>
+
+  <!-- LISTE DES COVOITURAGES -->
   <?php if (empty($covoiturages)) : ?>
     <div class="alert alert-info text-center">
-      Aucun covoiturage disponible pour le moment.
+      Aucun covoiturage ne correspond à votre recherche.
     </div>
   <?php else : ?>
 
@@ -34,8 +79,8 @@ $covoiturages = $controller->index();
       <?php foreach ($covoiturages as $trajet) : ?>
         <div class="col-md-6 col-lg-4">
           <div class="card shadow-sm h-100">
-            <div class="card-body">
 
+            <div class="card-body">
               <h5 class="card-title">
                 <?= htmlspecialchars($trajet['ville_depart']) ?>
                 →
@@ -43,7 +88,8 @@ $covoiturages = $controller->index();
               </h5>
 
               <p class="mb-1">
-                👤 Chauffeur : <strong><?= htmlspecialchars($trajet['pseudo']) ?></strong>
+                👤 Chauffeur :
+                <strong><?= htmlspecialchars($trajet['pseudo']) ?></strong>
               </p>
 
               <p class="mb-1">
@@ -51,11 +97,13 @@ $covoiturages = $controller->index();
               </p>
 
               <p class="mb-1">
-                💳 Prix : <?= (int) $trajet['prix'] ?> crédits
+                💳 Prix :
+                <?= (int) $trajet['prix'] ?> crédits
               </p>
 
-              <p class="mb-1">
-                🪑 Places restantes : <?= (int) $trajet['places'] ?>
+              <p class="mb-2">
+                🪑 Places restantes :
+                <?= (int) $trajet['places'] ?>
               </p>
 
               <?php if ($trajet['electrique']) : ?>
@@ -63,14 +111,15 @@ $covoiturages = $controller->index();
               <?php else : ?>
                 <span class="badge bg-secondary">🚗 Classique</span>
               <?php endif; ?>
-
             </div>
 
             <div class="card-footer bg-white border-0">
-              <a href="detail.php?id=<?= $trajet['id'] ?>" class="btn btn-outline-success w-100">
-                Détail
+              <a href="detail.php?id=<?= $trajet['id'] ?>"
+                 class="btn btn-outline-success w-100">
+                Voir le détail
               </a>
             </div>
+
           </div>
         </div>
       <?php endforeach; ?>

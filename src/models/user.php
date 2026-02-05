@@ -51,4 +51,25 @@ class User
 
         return $stmt->fetch();
     }
+    public function hasCredits($userId, $price)
+{
+    $stmt = $this->pdo->prepare(
+        "SELECT credits FROM users WHERE id = :id"
+    );
+    $stmt->execute(['id' => $userId]);
+    return $stmt->fetchColumn() >= $price;
+}
+
+public function removeCredits($userId, $price)
+{
+    $stmt = $this->pdo->prepare(
+        "UPDATE users SET credits = credits - :price
+         WHERE id = :id"
+    );
+    return $stmt->execute([
+        'price' => $price,
+        'id' => $userId
+    ]);
+}
+
 }

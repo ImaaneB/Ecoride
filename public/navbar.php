@@ -25,7 +25,6 @@ if (session_status() === PHP_SESSION_NONE) {
         <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
         <li class="nav-item"><a class="nav-link" href="covoiturages.php">Covoiturages</a></li>
         <li class="nav-item"><a class="nav-link" href="publier.php">Publier un trajet</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
         <li class="nav-item"><a class="nav-link" href="historique.php">Mon historique</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
 

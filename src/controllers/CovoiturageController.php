@@ -55,5 +55,73 @@ public function show($id)
     return $model->getById($id);
 }
 
+public function filter()
+{
+    $filters = [
+        'prix_max'   => $_GET['prix_max'] ?? null,
+        'places_min' => $_GET['places_min'] ?? null,
+        'electrique' => isset($_GET['electrique']) ? 1 : null
+    ];
+
+    $model = new Covoiturage($this->pdo);
+    return $model->filter($filters);
+}
+public function participer($id)
+{
+    if (!isset($_SESSION['user'])) {
+        header("Location: login.php");
+        exit;
+    }
+
+    $userId = $_SESSION['user']['id'];
+
+    $trajetModel = new Covoiturage($this->pdo);
+    $price = $trajetModel->getPrice($id);
+
+    if (!$price) {
+        return "indisponible";
+    }
+
+    require_once __DIR__ . '/../models/User.php';
+    $userModel = new User($this->pdo);
+
+    if (!$userModel->hasCredits($userId, $price)) {
+        return "credits";
+    }
+
+    try {
+        $this->pdo->beginTransaction();
+
+        $trajetModel->decrementPlaces($id);
+        $userModel->removeCredits($userId, $price);
+
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO participations (user_id, covoiturage_id)
+             VALUES (:user, :trajet)"
+        );
+        $stmt->execute([
+            'user' => $userId,
+            'trajet' => $id
+        ]);
+
+        $this->pdo->commit();
+        return "ok";
+
+    } catch (Exception $e) {
+        $this->pdo->rollBack();
+        return "error";
+    }
+}
+public function historique($userId)
+{
+    $model = new Covoiturage($this->pdo);
+
+    return [
+        'chauffeur' => $model->getByDriver($userId),
+        'passager'  => $model->getByPassenger($userId)
+    ];
+}
+
+
 
 }
